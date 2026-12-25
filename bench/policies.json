@@ -1,0 +1,6 @@
+[
+  { "name": "accuracy", "limit": 100, "perSeconds": 3600, "burst": 100, "mode": "enforce", "whenRedisIsDown": "local" },
+  { "name": "load_a", "limit": 100000, "perSeconds": 60, "burst": 1000, "mode": "enforce", "whenRedisIsDown": "local" },
+  { "name": "load_b", "limit": 100000, "perSeconds": 60, "burst": 1000, "mode": "enforce", "whenRedisIsDown": "local" },
+  { "name": "load_c", "limit": 100000, "perSeconds": 60, "burst": 1000, "mode": "enforce", "whenRedisIsDown": "local" }
+]

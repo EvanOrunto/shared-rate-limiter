@@ -1,0 +1,47 @@
+{
+  "name": "shared-rate-limiter",
+  "version": "1.0.0",
+  "description": "One rate limit that every server agrees on: NestJS, gRPC and Redis.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "nest build -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "start:dev": "nest start --watch",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --selectProjects unit",
+    "test:integration": "jest --selectProjects integration --runInBand",
+    "test:all": "jest --runInBand",
+    "bench": "npm run build && node bench/bench.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "@nestjs/common": "^11.2.15",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.2.15",
+    "@nestjs/microservices": "^11.2.15",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "grpc-health-check": "^2.1.0",
+    "ioredis": "^5.11.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.24",
+    "@nestjs/testing": "^11.2.15",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

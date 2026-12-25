@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package ratelimit.v1;
+
+// Every call needs `authorization: Bearer <api key>` metadata.
+service RateLimitService {
+  // Asks whether one request may go ahead under every limit given.
+  // Either all of them count it, or none does.
+  rpc Check(CheckRequest) returns (CheckResponse);
+}
+
+message CheckRequest {
+  // At most 5.
+  repeated Limit limits = 1;
+}
+
+message Limit {
+  // A name from the policy file, for example "login_by_ip".
+  string policy = 1;
+  // Who is being limited: a user id, an IP address, a phone number. Stored only as a hash.
+  string subject = 2;
+  // How much of the limit this request uses. Defaults to 1.
+  int32 cost = 3;
+}
+
+message CheckResponse {
+  bool allowed = 1;
+  // How long until the same request would be allowed. 0 when it is allowed now.
+  int64 retry_after_ms = 2;
+  // In the order they were asked for.
+  repeated LimitResult results = 3;
+  // True when Redis could not be reached and each policy's own fallback decided.
+  bool degraded = 4;
+}
+
+message LimitResult {
+  string policy = 1;
+  // False if this limit alone would have refused, even if it is only being observed.
+  bool within_limit = 2;
+  // How many more requests of cost 1 would fit right now.
+  int32 remaining = 3;
+  // True for a policy in observe mode: it reports, but never refuses.
+  bool observe_only = 4;
+}

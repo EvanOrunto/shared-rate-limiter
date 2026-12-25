@@ -1,0 +1,6 @@
+[
+  { "name": "api_by_user", "limit": 100, "perSeconds": 60, "burst": 20, "mode": "enforce", "whenRedisIsDown": "local" },
+  { "name": "login_by_ip", "limit": 10, "perSeconds": 60, "burst": 5, "mode": "enforce", "whenRedisIsDown": "local" },
+  { "name": "otp_by_phone", "limit": 5, "perSeconds": 3600, "burst": 3, "mode": "enforce", "whenRedisIsDown": "deny" },
+  { "name": "search_by_user", "limit": 30, "perSeconds": 60, "burst": 10, "mode": "observe", "whenRedisIsDown": "allow" }
+]
